@@ -6,7 +6,7 @@
 const KOD_SURUMU = '1.0.0';
 const VT_SURUMU = 1;
 
-// GitHub deposu: "kullanici-adi/depo-adi" biçiminde. Boşsa yeni sürüm denetimi kapalıdır.
+// GitHub deposu: "kullanici-adi/depo-adi" biçiminde. Boşsa ayar açık olsa bile yeni sürüm denetimi yapılmaz.
 // Çatallayıp (fork) kendi deponda yayınlıyorsan burayı kendi deponla değiştir.
 const GITHUB_DEPO = 'semihu35/restoran-master';
 
@@ -41,11 +41,12 @@ function gocleri_calistir(&$yapilanlar = array()) {
     return true;
 }
 
-// Yeni sürüm denetimi: GitHub'daki son sürüm (release) günde en fazla bir kez sorulur.
-// Hiçbir şey indirilmez; yalnızca panelde bilgi satırı gösterilir. Hata olursa sessiz kalır.
+// Yeni sürüm denetimi: varsayılan olarak kapalıdır, Ayarlar > Sistem sekmesinden açılır. Kapalıyken dışarıya hiç istek gitmez.
+// Açıksa GitHub'daki son sürüm (release) günde en fazla bir kez sorulur. Hiçbir şey indirilmez; yalnızca panelde
+// bilgi satırı gösterilir. Hata olursa sessiz kalır.
 function yeni_surum_bilgisi() {
     if (GITHUB_DEPO === '' || !preg_match('#^[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+$#', GITHUB_DEPO)) return null;
-    if (!ayar_acik('surum_denetimi', '1')) return null;
+    if (!ayar_acik('surum_denetimi', '0')) return null;
     $son = (int)ayar('surum_denetim_zamani', '0');
     if (time() - $son > 86400) {
         ayar_kaydet('surum_denetim_zamani', (string)time());

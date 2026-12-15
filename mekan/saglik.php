@@ -95,7 +95,7 @@ echo '<section aria-labelledby="s-surum"><h2 id="s-surum">' . e(t('Sürüm')) . 
 echo '<p>' . e(t('Kullanılan sürüm: %s.', KOD_SURUMU)) . '</p>';
 $yeni = yeni_surum_bilgisi();
 if ($yeni) echo '<p>' . e(t('Yeni sürüm çıktı: %s. Güncelleme adımları README.tr.md dosyasında anlatılıyor.', $yeni)) . '</p>';
-elseif (GITHUB_DEPO === '' || !ayar_acik('surum_denetimi', '1')) echo '<p>' . e(t('Yeni sürüm denetimi kapalı.')) . '</p>';
+elseif (GITHUB_DEPO === '' || !ayar_acik('surum_denetimi', '0')) echo '<p>' . e(t('GitHub\'da yeni sürüm kontrolü kapalı. Açmak için Ayarlar sayfasının Sistem sekmesine bak.')) . '</p>';
 else echo '<p>' . e(t('Bilinen daha yeni bir sürüm yok.')) . '</p>';
 echo '<p class="ipucu">' . e(t('Güncelleme kısaca: yedek al, yapilandirma ve yukleme klasörlerine dokunmadan öteki dosyaları sil, yeni sürümün dosyalarını yükle, panele girip "Veri tabanını güncelle" düğmesine bas.')) . '</p></section>';
 

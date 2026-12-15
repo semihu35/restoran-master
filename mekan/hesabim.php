@@ -12,7 +12,7 @@ $ben = giris_zorunlu();
 if (panel_post_denetle($dosya)) {
     $mevcut = isset($_POST['mevcut']) && is_string($_POST['mevcut']) ? $_POST['mevcut'] : '';
     $anahtar = 'hesabim:' . $ben['id'];
-    if (sinir_asildi($anahtar, 8, 900)) panel_hata(t('Çok fazla hatalı deneme. 15 dakika sonra yeniden dene.'), $dosya, 'h-mevcut');
+    if (sinir_asildi($anahtar, 8, 900)) panel_hata(t('Çok fazla hatalı deneme yapıldı. 15 dakika sonra yeniden dene.'), $dosya, 'h-mevcut');
     if (!password_verify($mevcut, $ben['sifre'])) { sinir_kaydet($anahtar); panel_hata(t('Şu anki şifren yanlış.'), $dosya, 'h-mevcut'); }
     $eposta = trim(girdi_metin('eposta', 120));
     if ($eposta !== '' && !filter_var($eposta, FILTER_VALIDATE_EMAIL)) panel_hata(t('E-posta adresi geçersiz.'), $dosya, 'h-eposta');

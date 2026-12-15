@@ -179,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $hazir) {
                 'calisma_saatleri' => json_encode($saatler), 'qr_kipi' => 'masa_acik', 'rez_acik' => '1', 'rez_elle_onay' => '1',
                 'yorumlar_acik' => '1', 'iletisim_acik' => '1', 'cok_dilli' => '1', 'alkol_servisi' => $alkol === 'evet' ? '1' : '0',
                 'vt_surumu' => (string)VT_SURUMU, 'kod_surumu' => KOD_SURUMU, 'kurulum_tarihi' => gmdate('Y-m-d H:i:s'),
-                'surum_denetimi' => '1', 'ziyaret_sayaci' => '1', 'cron_anahtari' => bin2hex(random_bytes(20)),
+                'surum_denetimi' => '0', 'ziyaret_sayaci' => '1', 'cron_anahtari' => bin2hex(random_bytes(20)),
                 'siparis_acik' => $siparis === 'evet' ? '1' : '0', 'garson_cagri' => '1', 'hesap_iste' => $siparis === 'evet' ? '1' : '0',
                 'qr_siparis' => '1', 'qr_onay' => 'ilk', 'qr_guvenlik' => 'pin', 'acilmamis_masada_cagri' => '0', 'canli_aralik' => '10',
                 'bar_ekrani' => '0', 'bekleme_listesi' => '1',

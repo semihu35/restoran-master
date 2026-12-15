@@ -66,7 +66,7 @@ The interface and code identifiers are in Turkish; every interface text has an E
 - Every feature can be turned on and off in the settings. A disabled feature disappears from the site and the panel, and the server refuses requests to it.
 - Per-person permissions: checkboxes decide what each staff member may do.
 - Security: prepared SQL statements, CSRF protection, hardened sessions, sign-in and request limits, a content security policy, and no PHP execution in the upload folder. Detailed test results are in the "Security" section.
-- Updating: the panel tells you when a new version is out; after replacing the files, one button updates the database, and a backup is taken automatically first.
+- Updating: if you turn on the GitHub new version check in the settings, the panel tells you when a new version is out (it is off by default); after replacing the files, one button updates the database, and a backup is taken automatically first.
 
 ## 3. Two ways to use it: with orders, or QR menu only
 
@@ -94,7 +94,7 @@ Once this mode is on, orders are refused by the server even from an old table se
 - PHP 8.1 or newer.
 - MySQL 5.7 or later, MySQL 8, or MariaDB 10.3 or later.
 - PHP extensions: pdo_mysql, mbstring, openssl, dom. Most hosts have these on already.
-- Recommended extensions: gd (required for menu images, better with WebP support), curl (for the new version check), exif.
+- Recommended extensions: gd (required for menu images, better with WebP support), curl (only needed if you turn on the GitHub new version check), exif.
 - Apache (with mod_rewrite and .htaccess support) or Nginx. The rules Nginx needs are in "Apache and Nginx configuration".
 - HTTPS is recommended. Table session and staff cookies are sent as "Secure" over HTTPS.
 - Write permission on the yapilandirma (configuration) and yukleme (uploads) folders.
@@ -489,7 +489,7 @@ The Settings page is divided into tabs. Each tab saves its own form.
 - Contact: phone, WhatsApp, email, address, map link, the contact page's description, message notification, Google business profile and social media addresses. Empty fields do not appear on the site.
 - Email (SMTP): server, port, encryption, user name, password, sender name and address, reply-to address, notification address, and a test email.
 - Texts: home page title and welcome text, the About us page and its format, the short text at the very bottom of the page, and the maintenance mode text; all in Turkish and English.
-- System: the site's full address, maintenance mode, the new version check, and the scheduled task commands.
+- System: the site's full address, maintenance mode, the GitHub new version check (off by default), and the scheduled task commands.
 
 ### Boxes on the Features tab
 
@@ -563,7 +563,7 @@ To restore a backup, import the backup file into the database with phpMyAdmin or
 
 ## 21. Updating
 
-If "Notify me in the panel when a new version is out" is on in Settings, System, the software checks the latest release of the semihu35/restoran-master repository on GitHub once a day. If there is a newer version, the panel says so at the top. If no answer comes within 3 seconds the check is silently skipped, so it never slows the site down. Without curl on the server, no check is made.
+The GitHub new version check is off by default. While it is off, the software never sends any request out, and the panel shows no version notice. You can turn it on by ticking "GitHub new version check" on the System tab of the Settings page. While it is on, the software checks the latest release of the semihu35/restoran-master repository on GitHub once a day. If there is a newer version, the panel says so at the top. If no answer comes within 3 seconds the check is silently skipped, so it never slows the site down. Without curl on the server, PHP's allow_url_fopen is tried instead; if neither is available, no check is made.
 
 Steps to update:
 
@@ -792,10 +792,6 @@ Open the database in your hosting panel (phpMyAdmin), and in the kullanicilar (u
 ### The end-of-day report is produced in the morning
 
 Cron is not set up. The report is produced on the first visit; to have it on time, set up cron. The report is still calculated for the correct business day and time range.
-
-### Does tapping a category take me to that category on the menu?
-
-Yes. Tapping a category link scrolls the page, moves focus to the category heading, and the screen reader continues reading from there. See "Moving between categories on the menu".
 
 ### The time looks wrong
 

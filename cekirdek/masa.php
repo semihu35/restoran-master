@@ -272,7 +272,7 @@ function sepete_ekle($urun_id, $porsiyon_id, $secenekler, $adet, $not) {
     $secim = secenek_secimini_coz($u, $gecerli);
     if (!is_array($secim)) return $secim;
     $adet = max(1, min(20, (int)$adet));
-    $not = trim(mb_substr(str_replace(array("\r", "\n"), ' ', (string)$not), 0, 200));
+    $not = satira_indir($not);
     $sepet = sepet();
     if (count($sepet) >= 30) return t('Sepette en fazla 30 farklı satır olabilir.');
     $anahtar = substr(sha1($u['id'] . '|' . $porsiyon['id'] . '|' . implode(',', $gecerli) . '|' . $not), 0, 16);

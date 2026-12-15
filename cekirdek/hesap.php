@@ -163,7 +163,7 @@ function hesap_tutarli_mi($adisyon_id) {
  */
 function kalem_iptal($kalem_id, $neden, $adet = 0) {
     canli_damga_yenile();
-    $neden = trim(mb_substr(str_replace(array("\r", "\n"), ' ', (string)$neden), 0, 200));
+    $neden = satira_indir($neden);
     if ($neden === '') return t('İptal nedeni yazılmalı.');
     $k = tek_satir('SELECT k.*, a.durum AS adisyon_durum, m.ad AS masa_adi FROM siparis_kalemleri k JOIN adisyonlar a ON a.id = k.adisyon_id
                     JOIN masalar m ON m.id = a.masa_id WHERE k.id = ?', array((int)$kalem_id));
@@ -202,7 +202,7 @@ function duzeltme_ekle($adisyon_id, $tur, $tutar, $neden = '', $yuzde = null, $k
     $a = adisyon_getir($adisyon_id);
     if (!$a || $a['durum'] !== 'acik') return t('Adisyon açık değil.');
     if (!isset(duzeltme_turleri()[$tur])) return t('Düzeltme türü geçersiz.');
-    $neden = trim(mb_substr(str_replace(array("\r", "\n"), ' ', (string)$neden), 0, 120));
+    $neden = satira_indir($neden, 120);
     $tutar = round((float)$tutar, 2);
     if (abs($tutar) < 0.01) return t('Tutar sıfır olamaz.');
     if (abs($tutar) > 9999999) return t('Tutar çok büyük.');
@@ -309,7 +309,7 @@ function hesap_elle_ayarla($adisyon_id, $yeni_toplam, $neden = '') {
  */
 function duzeltme_iptal($duzeltme_id, $neden) {
     canli_damga_yenile();
-    $neden = trim(mb_substr(str_replace(array("\r", "\n"), ' ', (string)$neden), 0, 200));
+    $neden = satira_indir($neden);
     if ($neden === '') return t('İptal nedeni yazılmalı.');
     $d = tek_satir('SELECT d.*, a.durum AS adisyon_durum, m.ad AS masa_adi, k.urun_adi FROM duzeltmeler d JOIN adisyonlar a ON a.id = d.adisyon_id
                     JOIN masalar m ON m.id = a.masa_id LEFT JOIN siparis_kalemleri k ON k.id = d.kalem_id WHERE d.id = ?', array((int)$duzeltme_id));
@@ -496,7 +496,7 @@ function odeme_tamami_al($adisyon_id, $yontem, $aciklama = '') {
  */
 function odeme_iptal($odeme_id, $neden) {
     canli_damga_yenile();
-    $neden = trim(mb_substr(str_replace(array("\r", "\n"), ' ', (string)$neden), 0, 200));
+    $neden = satira_indir($neden);
     if ($neden === '') return t('İptal nedeni yazılmalı.');
     $o = tek_satir("SELECT o.*, a.durum, m.ad AS masa_adi FROM adisyon_odemeleri o JOIN adisyonlar a ON a.id = o.adisyon_id
                     JOIN masalar m ON m.id = a.masa_id WHERE o.id = ?", array((int)$odeme_id));

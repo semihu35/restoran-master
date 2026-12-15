@@ -64,7 +64,7 @@ Yazılım yalnızca görme engelliler için değildir. Herkes için yazıldı, a
 - Bütün özellikler ayarlardan açılıp kapatılır. Kapalı özellik sitede ve panelde görünmez, sunucu da o özelliğe gelen isteği reddeder.
 - Kişiye özel yetkiler: her personele işaret kutularıyla hangi işleri yapabileceği verilir.
 - Güvenlik: hazır SQL sorguları, CSRF koruması, oturum sertleştirme, giriş ve istek sınırları, içerik güvenliği politikası, yükleme klasöründe PHP çalışmaz. Ayrıntılı test sonuçları "Güvenlik" bölümündedir.
-- Güncelleme: yeni sürüm çıkınca panelde haber verilir; dosyalar değiştirildikten sonra tek düğmeyle veri tabanı güncellenir, öncesinde kendiliğinden yedek alınır.
+- Güncelleme: isteyen, ayarlardan GitHub'da yeni sürüm kontrolünü açıp yeni sürüm çıkınca panelde haber alabilir (varsayılan olarak kapalıdır); dosyalar değiştirildikten sonra tek düğmeyle veri tabanı güncellenir, öncesinde kendiliğinden yedek alınır.
 
 ## 3. İki kullanım biçimi: siparişli ve sadece QR menü
 
@@ -92,7 +92,7 @@ Bu kipe geçildiğinde eski bir masa oturumuyla bile sipariş verilemez; sunucu 
 - PHP 8.1 ya da daha yenisi.
 - MySQL 5.7 ve üstü, MySQL 8 ya da MariaDB 10.3 ve üstü.
 - PHP eklentileri: pdo_mysql, mbstring, openssl, dom. Bunlar çoğu barındırmada zaten açıktır.
-- Önerilen eklentiler: gd (menü görselleri için şart, WebP desteğiyle daha iyi), curl (yeni sürüm denetimi için), exif.
+- Önerilen eklentiler: gd (menü görselleri için şart, WebP desteğiyle daha iyi), curl (yalnızca GitHub'da yeni sürüm kontrolünü açarsan gerekir), exif.
 - Apache (mod_rewrite ve .htaccess desteğiyle) ya da Nginx. Nginx için gereken kurallar "Apache ve Nginx ayarları" bölümünde.
 - HTTPS önerilir. Masa oturumu ve personel girişi için çerezler HTTPS'te "Secure" olarak gönderilir.
 - yapilandirma ve yukleme klasörlerine yazma izni.
@@ -487,7 +487,7 @@ Ayarlar sayfası sekmelere ayrılmıştır. Her sekme kendi formunu kaydeder.
 - İletişim: telefon, WhatsApp, e-posta, adres, harita bağlantısı, iletişim sayfasının açıklaması, mesaj bildirimi, Google işletme profili ve sosyal medya adresleri. Boş alanlar sitede görünmez.
 - E-posta (SMTP): sunucu, port, şifreleme, kullanıcı adı, parola, gönderen adı ve adresi, yanıt adresi, bildirim adresi ve test e-postası.
 - Yazılar: ana sayfa başlığı ve karşılama yazısı, hakkımızda sayfası ve biçimi, sayfanın en altındaki kısa yazı ve bakım modundaki yazı; hepsi Türkçe ve İngilizce.
-- Sistem: sitenin tam adresi, bakım modu, yeni sürüm denetimi ve zamanlanmış görev komutları.
+- Sistem: sitenin tam adresi, bakım modu, GitHub'da yeni sürüm kontrolü (varsayılan kapalı) ve zamanlanmış görev komutları.
 
 ### Özellikler sekmesindeki kutular
 
@@ -561,7 +561,7 @@ Yedekten geri dönmek için yedek dosyasını barındırma panelindeki phpMyAdmi
 
 ## 21. Güncelleme
 
-Ayarlar, Sistem sekmesinde "Yeni sürüm çıkınca panelde haber ver" açıksa yazılım günde bir kez GitHub'daki semihu35/restoran-master deposunun son sürümüne bakar. Yeni sürüm varsa panelin üstünde haber verir. Bu denetim 3 saniyede yanıt gelmezse sessizce atlanır, siteyi yavaşlatmaz. Sunucuda curl yoksa denetim yapılmaz.
+GitHub'da yeni sürüm kontrolü varsayılan olarak kapalıdır. Kapalıyken yazılım dışarıya hiçbir istek göndermez, panelde sürümle ilgili bir uyarı da çıkmaz. İstersen Ayarlar sayfasının Sistem sekmesindeki "GitHub'da yeni sürüm kontrolü" kutusunu işaretleyerek açabilirsin. Açıkken yazılım günde bir kez GitHub'daki semihu35/restoran-master deposunun son sürümüne bakar. Yeni sürüm varsa panelin üstünde haber verir. Bu denetim 3 saniyede yanıt gelmezse sessizce atlanır, siteyi yavaşlatmaz. Sunucuda curl yoksa PHP'nin allow_url_fopen ayarıyla denenir; ikisi de yoksa denetim yapılmaz.
 
 Güncelleme adımları:
 
@@ -790,10 +790,6 @@ Barındırma panelinden veri tabanına (phpMyAdmin) gir, kullanicilar tablosunda
 ### Gün sonu raporu sabah kesiliyor
 
 Cron kurulmamış. Rapor ilk ziyarette kesilir; doğru zamanda kesilmesi için cron kur. Rapor yine doğru iş gününe ve doğru saat aralığına göre hesaplanır.
-
-### Kategoriye dokununca menüde o kategoriye gidiyor mu
-
-Evet. Kategori bağlantısına dokununca sayfa kayar, odak kategori başlığına gider ve ekran okuyucu oradan okumaya devam eder. Bkz. "Menüde kategori geçişi".
 
 ### Saat yanlış görünüyor
 

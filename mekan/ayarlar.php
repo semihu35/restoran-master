@@ -115,7 +115,7 @@ function ayar_sekmeleri() {
         'sistem' => array(t('Sistem'), array(
             array('site_adresi', 'adres', t('Sitenin tam adresi (QR kodları ve e-postalardaki bağlantılar bununla kurulur)')),
             array('bakim_modu', 'onay', t('Bakım modu: ziyaretçiler bakım sayfası görür, personel çalışmaya devam eder')),
-            array('surum_denetimi', 'onay', t('Yeni sürüm çıkınca panelde haber ver (GitHub, günde bir kez denetlenir)')),
+            array('surum_denetimi', 'onay', t('GitHub\'da yeni sürüm kontrolü: yeni sürüm çıkınca panelde haber ver (günde bir kez denetlenir; kapalıyken dışarıya hiç istek gitmez)')),
             array('_cron', 'cron', t('Zamanlanmış görev (cron)')),
         )),
     );
@@ -374,7 +374,7 @@ function ayar_varsayilani($anahtar) {
     $v = array();
     foreach (modul_tanimlari() as $k => $m) $v[$k] = $m['v'];
     $v += array('acilmamis_masada_cagri' => '0', 'saat_disi_siparis_engeli' => '1', 'rez_elle_onay' => '1', 'rez_eposta_zorunlu' => '0',
-               'rez_hatirlatma' => '1', 'mesaj_bildirimi' => '1', 'cok_dilli' => '1', 'bakim_modu' => '0', 'surum_denetimi' => '1',
+               'rez_hatirlatma' => '1', 'mesaj_bildirimi' => '1', 'cok_dilli' => '1', 'bakim_modu' => '0', 'surum_denetimi' => '0',
                'qr_guvenlik' => 'pin', 'qr_onay' => 'ilk', 'qr_oturum_saat' => '4', 'canli_aralik' => '10', 'site_dili' => 'tr', 'panel_dili' => 'tr',
                'zaman_dilimi' => 'Europe/Istanbul', 'saat_yontemi' => 'dilim', 'saat_farki_dakika' => '180', 'smtp_guvenlik' => 'tls', 'smtp_port' => '587',
                'rez_kapasite' => '40', 'rez_aralik' => '30', 'rez_sure' => '120', 'rez_en_cok_kisi' => '12', 'rez_en_cok_gun' => '60', 'rez_on_sure' => '60',

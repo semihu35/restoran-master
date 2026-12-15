@@ -5,6 +5,11 @@
  */
 // Ortak yardımcı işlevler.
 
+// Not ve gerekçe gibi tek satırlık yazıları temizler: satır sonları boşluk olur, uzunluk sınırlanır.
+function satira_indir($yazi, $uzunluk = 200) {
+    return trim(mb_substr(str_replace(array("\r", "\n"), ' ', (string)$yazi), 0, $uzunluk));
+}
+
 function e($metin) {
     return htmlspecialchars((string)$metin, ENT_QUOTES, 'UTF-8');
 }
@@ -107,10 +112,9 @@ function json_yaz($veri, $kod = 200) {
     exit;
 }
 
-// Ekranda bir kez gösterilip kaybolan bildirimler.
+// Yönlendirmeden sonra gösterilecek mesaj. Onay kutusuyla duyurulur (bkz. kutu_bildir).
 function bildir($tip, $metin) {
-    if (!isset($_SESSION['bildirimler'])) $_SESSION['bildirimler'] = array();
-    $_SESSION['bildirimler'][] = array('tip' => $tip, 'metin' => $metin);
+    kutu_bildir($metin);
 }
 
 // Tarayıcının onay kutusuyla duyurulacak mesaj. Ekran okuyucu kutuyu mutlaka okur.
@@ -125,17 +129,6 @@ function kutu_mesajini_bas() {
     if (!is_array($m)) $m = array('metin' => (string)$m, 'alan' => '');
     echo '<div id="kutu-mesaji" data-metin="' . e($m['metin']) . '" data-alan="' . e($m['alan']) . '" hidden></div>';
     unset($_SESSION['kutu_mesaji']);
-}
-
-function bildirimleri_bas() {
-    if (empty($_SESSION['bildirimler'])) return;
-    foreach ($_SESSION['bildirimler'] as $i => $b) {
-        $hata = $b['tip'] === 'hata';
-        $on = $hata ? t('Hata') . ': ' : t('Tamam') . ': ';
-        echo '<p class="mesaj mesaj-' . ($hata ? 'hata' : 'basari') . '" role="' . ($hata ? 'alert' : 'status') . '" tabindex="-1"'
-           . ($i === 0 ? ' id="ilk-bildirim"' : '') . '>' . e($on . $b['metin']) . '</p>';
-    }
-    $_SESSION['bildirimler'] = array();
 }
 
 function csrf_anahtari() {
