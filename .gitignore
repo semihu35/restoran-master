@@ -1,0 +1,15 @@
+# Kurulumda oluşan gerçek yapılandırma, hata kaydı ve yedekler (paylaşma!)
+/yapilandirma/ayarlar.php
+/yapilandirma/hata-kaydi.php
+/yapilandirma/yedekler/
+# Yüklenen görseller
+/yukleme/*
+!/yukleme/.htaccess
+!/yukleme/index.html
+# Sistem ve düzenleyici dosyaları
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.zip

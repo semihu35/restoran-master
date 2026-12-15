@@ -1,0 +1,56 @@
+# Restoran Master
+# Tasarım ve kodlama: Semih Uzunoğlu
+#
+# Apache için temel kurallar. Nginx kullanıyorsan aynı kurallar README.tr.md dosyasında anlatılıyor.
+
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+# Gizli dosyalar, belgeler, yedek ve kayıt dosyaları tarayıcıdan açılmaz.
+<FilesMatch "(^\.|\.(md|sql|log|bak|ini|lock|dist|sh|zip)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Site bir alt klasördeyse ve aşağıdaki kurallar çalışmazsa bir sonraki satırın başındaki # işaretini
+  # kaldırıp kendi klasör yolunu yaz. Örnek: RewriteBase /restoran/
+  # RewriteBase /
+
+  # Arama motorları için robots.txt ve site haritası yazılım tarafından üretilir.
+  RewriteRule ^robots\.txt$ index.php?yol=robots.txt [L]
+  RewriteRule ^sitemap\.xml$ index.php?yol=site-haritasi.xml [L]
+
+  # Panelde olmayan bir adres yazılırsa panelin "sayfa bulunamadı" sayfası açılır.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^mekan/.+$ mekan/bulunamadi.php [L]
+
+  # Sitede olmayan bir adres yazılırsa sitenin "sayfa bulunamadı" sayfası açılır (ana sayfaya ve menüye dönüş düğmeleriyle).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^.*/(yukleme|varliklar)/
+  RewriteRule ^(.+)$ index.php?yol=bulunamadi-sayfa [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+</IfModule>
